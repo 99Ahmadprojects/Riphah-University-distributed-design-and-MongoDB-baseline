@@ -1,0 +1,7 @@
+# Core runtime (data generator & reusable benchmark script)
+pymongo>=4.8.0,<5.0.0
+
+# Optional host visualization & document generation
+matplotlib>=3.8.0
+python-docx>=1.1.0
+python-pptx>=1.0.0

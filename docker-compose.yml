@@ -1,0 +1,38 @@
+services:
+  mongo-baseline:
+    image: mongo:7.0
+    restart: unless-stopped
+    command: >
+      mongod
+      --bind_ip_all
+      --port 27017
+      --wiredTigerCacheSizeGB 1
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_baseline_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  benchclient:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    depends_on:
+      mongo-baseline:
+        condition: service_healthy
+    environment:
+      MONGO_URI: mongodb://mongo-baseline:27017
+      MONGO_DB: riphah_adbms
+    volumes:
+      - ./scripts:/app/scripts
+      - ./results:/app/results
+    working_dir: /app
+    command: sleep infinity
+
+volumes:
+  mongo_baseline_data:
