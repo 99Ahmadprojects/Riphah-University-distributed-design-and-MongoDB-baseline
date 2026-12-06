@@ -1,7 +1,7 @@
 # Riphah International University, Distributed Database Project (ADBMS)
 **Deliverable 1: Design & Single-Node Baseline**
 
-**Team:** Mir Ahmad Shah (54906) •  (55123) •  (56275) •  (53686) • Hasnain Saif(57029)
+**Team:** Mir Ahmad Shah (54906) •Shahid Zaman okz  (55123) •  (56275) •  (53686) • Hasnain Saif(57029)
 **Course:** Advanced Database Systems (ADBMS), Fall 2026
 **Instructor:** Mr. Abdul Mateen
 
