@@ -1,0 +1,30 @@
+{
+  "test_3a_scarce_seat_race": {
+    "concurrent_clients": 32,
+    "seat_capacity": 10,
+    "granted": 10,
+    "rejected_full": 22,
+    "final_enrolled_seats": 10,
+    "final_enrollments_in_db": 10,
+    "oversold": 0,
+    "passed": true
+  },
+  "test_3b_duplicate_enrollment_storm": {
+    "concurrent_clients": 16,
+    "inserted": 1,
+    "duplicate_rejected_and_seat_released": 15,
+    "final_enrolled_seats": 1,
+    "final_enrollments_in_db": 1,
+    "seat_leaks": 0,
+    "passed": true
+  },
+  "test_3c_cross_shard_2pc_campus_transfer": {
+    "abort_rollback_verified": true,
+    "commit_latency_ms": 400.81,
+    "post_commit_lahore_student": 0,
+    "post_commit_main_student": 1,
+    "post_commit_lahore_enrollments": 0,
+    "post_commit_main_enrollments": 8,
+    "passed": true
+  }
+}

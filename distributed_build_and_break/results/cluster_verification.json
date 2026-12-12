@@ -1,0 +1,226 @@
+{
+  "timestamp_utc": "2026-12-09T12:29:42.267568+00:00",
+  "global_counts": {
+    "students": 30000,
+    "courses": 900,
+    "enrollments": 240000,
+    "faculty_public": 1200,
+    "faculty_payroll": 1200
+  },
+  "global_total": 273300,
+  "shards": {
+    "shardM_rs": {
+      "zone": "M",
+      "members": [
+        {
+          "host": "sm1:27017",
+          "role": "PRIMARY",
+          "counts": {
+            "students": 15000,
+            "courses": 450,
+            "enrollments": 120000,
+            "faculty_public": 1200,
+            "faculty_payroll": 1200
+          }
+        },
+        {
+          "host": "sm2:27017",
+          "role": "SECONDARY",
+          "counts": {
+            "students": 15000,
+            "courses": 450,
+            "enrollments": 120000,
+            "faculty_public": 1200,
+            "faculty_payroll": 1200
+          }
+        },
+        {
+          "host": "sm3:27017",
+          "role": "SECONDARY",
+          "counts": {
+            "students": 15000,
+            "courses": 450,
+            "enrollments": 120000,
+            "faculty_public": 1200,
+            "faculty_payroll": 1200
+          }
+        }
+      ],
+      "primary_counts": {
+        "students": 15000,
+        "courses": 450,
+        "enrollments": 120000,
+        "faculty_public": 1200,
+        "faculty_payroll": 1200
+      },
+      "all_3_members_identical": true,
+      "roles_valid_1P_2S": true
+    },
+    "shardL_rs": {
+      "zone": "L",
+      "members": [
+        {
+          "host": "sl1:27017",
+          "role": "SECONDARY",
+          "counts": {
+            "students": 9000,
+            "courses": 270,
+            "enrollments": 72000,
+            "faculty_public": 0,
+            "faculty_payroll": 0
+          }
+        },
+        {
+          "host": "sl2:27017",
+          "role": "PRIMARY",
+          "counts": {
+            "students": 9000,
+            "courses": 270,
+            "enrollments": 72000,
+            "faculty_public": 0,
+            "faculty_payroll": 0
+          }
+        },
+        {
+          "host": "sl3:27017",
+          "role": "SECONDARY",
+          "counts": {
+            "students": 9000,
+            "courses": 270,
+            "enrollments": 72000,
+            "faculty_public": 0,
+            "faculty_payroll": 0
+          }
+        }
+      ],
+      "primary_counts": {
+        "students": 9000,
+        "courses": 270,
+        "enrollments": 72000,
+        "faculty_public": 0,
+        "faculty_payroll": 0
+      },
+      "all_3_members_identical": true,
+      "roles_valid_1P_2S": true
+    },
+    "shardF_rs": {
+      "zone": "F",
+      "members": [
+        {
+          "host": "sf1:27017",
+          "role": "PRIMARY",
+          "counts": {
+            "students": 6000,
+            "courses": 180,
+            "enrollments": 48000,
+            "faculty_public": 0,
+            "faculty_payroll": 0
+          }
+        },
+        {
+          "host": "sf2:27017",
+          "role": "SECONDARY",
+          "counts": {
+            "students": 6000,
+            "courses": 180,
+            "enrollments": 48000,
+            "faculty_public": 0,
+            "faculty_payroll": 0
+          }
+        },
+        {
+          "host": "sf3:27017",
+          "role": "SECONDARY",
+          "counts": {
+            "students": 6000,
+            "courses": 180,
+            "enrollments": 48000,
+            "faculty_public": 0,
+            "faculty_payroll": 0
+          }
+        }
+      ],
+      "primary_counts": {
+        "students": 6000,
+        "courses": 180,
+        "enrollments": 48000,
+        "faculty_public": 0,
+        "faculty_payroll": 0
+      },
+      "all_3_members_identical": true,
+      "roles_valid_1P_2S": true
+    }
+  },
+  "explain_routing": {
+    "Q2_transcript_lahore": {
+      "stage": "SINGLE_SHARD",
+      "routing": "TARGETED_SINGLE_SHARD",
+      "shards_targeted": [
+        "shardL_rs"
+      ],
+      "shard_count": 1,
+      "nReturned": 8,
+      "totalKeysExamined": 8,
+      "totalDocsExamined": 8,
+      "executionTimeMillis": 17
+    },
+    "Q1_low_cgpa_lahore": {
+      "stage": "SINGLE_SHARD",
+      "routing": "TARGETED_SINGLE_SHARD",
+      "shards_targeted": [
+        "shardL_rs"
+      ],
+      "shard_count": 1,
+      "nReturned": 1088,
+      "totalKeysExamined": 1088,
+      "totalDocsExamined": 1088,
+      "executionTimeMillis": 25
+    },
+    "Critical_course_faisalabad": {
+      "stage": "SINGLE_SHARD",
+      "routing": "TARGETED_SINGLE_SHARD",
+      "shards_targeted": [
+        "shardF_rs"
+      ],
+      "shard_count": 1,
+      "nReturned": 1,
+      "totalKeysExamined": 1,
+      "totalDocsExamined": 1,
+      "executionTimeMillis": 2
+    },
+    "Q3_roster_cross_shard": {
+      "stage": "SHARD_MERGE",
+      "routing": "SCATTER_GATHER_ALL_SHARDS",
+      "shards_targeted": [
+        "shardF_rs",
+        "shardL_rs",
+        "shardM_rs"
+      ],
+      "shard_count": 3,
+      "nReturned": 88,
+      "totalKeysExamined": 88,
+      "totalDocsExamined": 88,
+      "executionTimeMillis": 7
+    },
+    "Q6_active_count_partial_agg": {
+      "stage": "DISTRIBUTED_AGG_MERGE",
+      "routing": "SCATTER_GATHER_ALL_SHARDS",
+      "shards_targeted": [
+        "shardF_rs",
+        "shardL_rs",
+        "shardM_rs"
+      ],
+      "shard_count": 3,
+      "nReturned": null,
+      "totalKeysExamined": null,
+      "totalDocsExamined": null,
+      "executionTimeMillis": null
+    }
+  },
+  "checks": {
+    "exact_50_30_20_campus_distribution": true,
+    "all_9_nodes_healthy_and_replicated": true,
+    "faculty_payroll_physically_isolated_main_only": true,
+    "targeted_vs_scatter_gather_routing_verified": true
+  }
+}

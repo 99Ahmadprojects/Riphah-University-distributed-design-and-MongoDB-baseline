@@ -1,0 +1,68 @@
+x-mongo: &mongo
+  image: mongo:7.0
+  restart: unless-stopped
+
+services:
+  # Config Server Replica Set (cfgrs) — Lab-11 1-node laptop budget (3-node RS in production)
+  cfg:
+    <<: *mongo
+    command: mongod --configsvr --replSet cfgrs --port 27017 --bind_ip_all --wiredTigerCacheSizeGB 0.25
+
+  # Shard 1 — Main Campus (Zone 'M', 50% share + Main-only FACULTY_PAYROLL isolation)
+  sm1:
+    <<: *mongo
+    command: mongod --shardsvr --replSet shardM_rs --port 27017 --bind_ip_all --wiredTigerCacheSizeGB 0.25
+  sm2:
+    <<: *mongo
+    command: mongod --shardsvr --replSet shardM_rs --port 27017 --bind_ip_all --wiredTigerCacheSizeGB 0.25
+  sm3:
+    <<: *mongo
+    command: mongod --shardsvr --replSet shardM_rs --port 27017 --bind_ip_all --wiredTigerCacheSizeGB 0.25
+
+  # Shard 2 — Lahore Campus (Zone 'L', 30% share)
+  sl1:
+    <<: *mongo
+    command: mongod --shardsvr --replSet shardL_rs --port 27017 --bind_ip_all --wiredTigerCacheSizeGB 0.25
+  sl2:
+    <<: *mongo
+    command: mongod --shardsvr --replSet shardL_rs --port 27017 --bind_ip_all --wiredTigerCacheSizeGB 0.25
+  sl3:
+    <<: *mongo
+    command: mongod --shardsvr --replSet shardL_rs --port 27017 --bind_ip_all --wiredTigerCacheSizeGB 0.25
+
+  # Shard 3 — Faisalabad Campus (Zone 'F', 20% share)
+  sf1:
+    <<: *mongo
+    command: mongod --shardsvr --replSet shardF_rs --port 27017 --bind_ip_all --wiredTigerCacheSizeGB 0.25
+  sf2:
+    <<: *mongo
+    command: mongod --shardsvr --replSet shardF_rs --port 27017 --bind_ip_all --wiredTigerCacheSizeGB 0.25
+  sf3:
+    <<: *mongo
+    command: mongod --shardsvr --replSet shardF_rs --port 27017 --bind_ip_all --wiredTigerCacheSizeGB 0.25
+
+  # Stateless Query Router (mongos)
+  mongos:
+    <<: *mongo
+    command: mongos --configdb cfgrs/cfg:27017 --bind_ip_all --port 27017
+    ports:
+      - "27017:27017"
+    depends_on:
+      - cfg
+      - sm1
+      - sl1
+      - sf1
+
+  # Slim Benchmark & Verification Client Container (identical runtime to Deliverable 1)
+  benchclient:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    environment:
+      MONGO_URI: mongodb://mongos:27017
+      MONGO_DB: riphah_adbms
+    volumes:
+      - ./scripts:/app/scripts
+      - ./results:/app/results
+    working_dir: /app
+    command: sleep infinity

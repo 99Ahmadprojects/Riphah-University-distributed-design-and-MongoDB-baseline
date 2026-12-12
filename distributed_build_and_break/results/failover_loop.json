@@ -1,0 +1,15 @@
+{
+  "run_tag": "FAILOVER_L",
+  "total_attempts": 180,
+  "acknowledged_ok": 180,
+  "failed_writes": 0,
+  "surviving_docs_in_db": 180,
+  "missing_acknowledged_writes_rpo": 0,
+  "rpo_zero_pass": true,
+  "measured_rto_max_pause_ms": 13618.4,
+  "measured_rto_max_pause_sec": 13.62,
+  "rto_target_15s_pass": true,
+  "pause_window_start_utc": "2026-12-09T12:39:38.650906+00:00",
+  "pause_window_end_utc": "2026-12-09T12:39:51.692366+00:00",
+  "total_elapsed_sec": 55.15
+}
